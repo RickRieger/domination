@@ -1,168 +1,106 @@
-//============= 1 ============================
+// ===================================================================
+// Part One: Querying DOM elements
+// These functions change the page and don't return anything.
+// ===================================================================
 
+// 1. Strike through the first <li> in the Arguments list
+function lineThrough() {
+  const firstLi = document.querySelector('#arguments > li');
+  firstLi.style.textDecoration = 'line-through';
+}
 
-
-function lineThrough(){
-const firstLi = document.querySelector('#arguments>li');
-firstLi.style.textDecoration = 'line-through';
-};
-
-
-
-// function lineThrough(){
-// document.querySelector('li')
-// .style.textDecoration = 'line-through';
-// };
-
-
-
-// const lineThrough = () => 
-// document.querySelector('li').style.textDecoration =
-// 'line-through';
-
-
-
-//============== 2 ===========================
-
-
+// 2.
 lineThrough();
 
+// 3. Set the image with this id to show this url
+function setImg(id, url) {
+  document.getElementById(id).src = url;
+}
 
-//============== 3 ===========================
+// 4. Three pictures of food (from Unsplash)
+setImg(
+  'image-1',
+  'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixid=MXwxMjA3fDB8MHxzZWFyY2h8Nnx8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+);
+setImg(
+  'image-2',
+  'https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixid=MXwxMjA3fDB8MHxzZWFyY2h8N3x8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+);
+setImg(
+  'image-3',
+  'https://images.unsplash.com/photo-1466637574441-749b8f19452f?ixid=MXwxMjA3fDB8MHxzZWFyY2h8NDl8fGZvb2R8ZW58MHx8MHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+);
 
-
-function setImg(id, url){
-document.getElementById(id).src = url;
+// 5. Remove the last item from a list (the Arguments list unless another
+//    list is passed in). The default parameter is used when no argument is given.
+const removeLastLi = (list = document.querySelector('#arguments')) => {
+  list.removeChild(list.lastElementChild);
 };
 
-// const setImg = (id,url) => document.getElementById(id).src = url;
-
-//============= 4 =============================
-
-
-setImg('image-1','https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixid=MXwxMjA3fDB8MHxzZWFyY2h8Nnx8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60');
-
-
-
-setImg('image-2','https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixid=MXwxMjA3fDB8MHxzZWFyY2h8N3x8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60');
-
-
-
-setImg('image-3','https://images.unsplash.com/photo-1466637574441-749b8f19452f?ixid=MXwxMjA3fDB8MHxzZWFyY2h8NDl8fGZvb2R8ZW58MHx8MHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60');
-
-
-
-//============== 5 ======================
-
-
-// function removeLastLi(){
-// const ul = document.querySelector('ul');
-// ul.removeChild(ul.lastElementChild);
-// }
-
-const removeLastLi = (ul = document.querySelector('ul')) =>
-ul.removeChild(ul.lastElementChild);
-
-//=============== 6 =====================
-
+// 6. Remove the last two
 removeLastLi();
 removeLastLi();
 
+// 7. Set the font size of the element with this id
+const fontSize = (id, size) => {
+  document.getElementById(id).style.fontSize = size;
+};
 
-//============== 7 =======================
-
-// function fontSize(id,numInPx){
-// document.getElementById(id).style.fontSize = fontSize;
-// }
-
-const fontSize = (id,numInPx) => document.getElementById(id)
-.style.fontSize = numInPx;
-
-
-
-//============= 8 ========================
-
-
+// 8.
 fontSize('heading', '150px');
 
+// ===================================================================
+// Part Two: DOM elements as function parameters
+// These take in an element and change it. Still no return values.
+// ===================================================================
 
-//======PART2============PART2============
-//================ 1 =====================
+// 1. Add an element to the end of a list (the Arguments list by default)
+const append = (domElement, parent = document.querySelector('#arguments')) => {
+  parent.appendChild(domElement);
+};
 
+// 2. An image element with no src, so it shows up only in the dev tools
+const emptyImage = document.createElement('img');
+append(emptyImage);
 
-// function append(domElement){
-//  const parent = document.querySelector('ul');
-//  parent.appendChild(domElement);
-// }
-
-const append = (domElement, parent = document.querySelector('ul')) => 
-parent.appendChild(domElement);
-
-//=============== 2 ======================
-
-
-const element = document.createElement('img');  
-append(element);
-
-
-//=================  3 ====================
-
-
-function imgSize(img){
-    img.style.height = '30px';
+// 3. Make an image 30 pixels high
+function imgSize(img) {
+  img.style.height = '30px';
 }
 
+// 4.
+imgSize(document.getElementById('image-2'));
 
-//=============== 4 =======================
-
-const image = document.getElementById('image-2');
-
-imgSize(image);
-
-//================ 5 =====================
-
-
-function disappear(element){
-element.classList.add("invisible");
+// 5. Hide an element. classList.add keeps any classes it already has;
+//    style.css makes .invisible hidden.
+function disappear(element) {
+  element.classList.add('invisible');
 }
 
-//================ 6 =======================
+// 6. Hide the first item in the numbered list
+disappear(document.querySelector('ol > li'));
 
-const element2 = document.querySelector('ol > li');
+// ===================================================================
+// Part Three: Creating DOM elements
+// These make and return new elements without touching the page.
+// ===================================================================
 
-disappear(element2);
-
-
-//=========PART3=======PART3===============
-//================= 1 =====================
-
-function newText(text){
- const newLi = document.createElement('li');
- newLi.innerText = text;
- return newLi; 
+// 1. A new <li> with this text
+function newText(text) {
+  const newLi = document.createElement('li');
+  newLi.innerText = text;
+  return newLi;
 }
 
+// 2.
+append(newText('My little toe hurts today'));
 
-
-//================= 2 =====================
-
-
-let li = newText('My little toe hurts today');
-// console.log(li);
-append(li);
-
-
-//================= 3 =====================
-
-function newHeader(headerSize, string){
-    const newHeader = document.createElement(`h${headerSize}`);
-    newHeader.innerText = string;
-    return newHeader;
+// 3. A new heading of this size ('3' makes an <h3>) with this text
+function newHeader(headerSize, text) {
+  const header = document.createElement(`h${headerSize}`);
+  header.innerText = text;
+  return header;
 }
 
-
-//================= 4 =====================
-
-const header = newHeader(2,'this is it');
-
-append(header);
+// 4.
+append(newHeader(2, 'this is it'));
