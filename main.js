@@ -12,23 +12,29 @@ function lineThrough() {
 // 2.
 lineThrough();
 
-// 3. Set the image with this id to show this url
-function setImg(id, url) {
-  document.getElementById(id).src = url;
+// 3. Set the image with this id to show this url.
+//    alt (optional, added in 2026) describes the picture for screen readers.
+function setImg(id, url, alt = '') {
+  const img = document.getElementById(id);
+  img.src = url;
+  img.alt = alt;
 }
 
 // 4. Three pictures of food (from Unsplash)
 setImg(
   'image-1',
-  'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixid=MXwxMjA3fDB8MHxzZWFyY2h8Nnx8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+  'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixid=MXwxMjA3fDB8MHxzZWFyY2h8Nnx8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
+  'A bowl of salad with avocado, chickpeas, cherry tomatoes and sweet potato'
 );
 setImg(
   'image-2',
-  'https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixid=MXwxMjA3fDB8MHxzZWFyY2h8N3x8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+  'https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixid=MXwxMjA3fDB8MHxzZWFyY2h8N3x8Zm9vZHxlbnwwfHwwfA%3D%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
+  'Salmon fillet on spinach with diced cucumber, and a glass of red wine'
 );
 setImg(
   'image-3',
-  'https://images.unsplash.com/photo-1466637574441-749b8f19452f?ixid=MXwxMjA3fDB8MHxzZWFyY2h8NDl8fGZvb2R8ZW58MHx8MHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+  'https://images.unsplash.com/photo-1466637574441-749b8f19452f?ixid=MXwxMjA3fDB8MHxzZWFyY2h8NDl8fGZvb2R8ZW58MHx8MHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60',
+  'Cutting board with avocado, eggs, mushrooms, tomatoes and green onions'
 );
 
 // 5. Remove the last item from a list (the Arguments list unless another
@@ -95,9 +101,14 @@ function newText(text) {
 // 2.
 append(newText('My little toe hurts today'));
 
-// 3. A new heading of this size ('3' makes an <h3>) with this text
+// 3. A new heading of this size ('3' makes an <h3>) with this text.
+//    Only <h1> to <h6> exist, so any other size is an error (added in 2026).
 function newHeader(headerSize, text) {
-  const header = document.createElement(`h${headerSize}`);
+  const level = Number(headerSize);
+  if (!Number.isInteger(level) || level < 1 || level > 6) {
+    throw new RangeError(`Header size must be 1 to 6, not ${headerSize}`);
+  }
+  const header = document.createElement(`h${level}`);
   header.innerText = text;
   return header;
 }
