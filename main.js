@@ -123,7 +123,7 @@ imgSize(image);
 
 
 function disappear(element){
-element.className = "invisible";
+element.classList.add("invisible");
 }
 
 //================ 6 =======================
