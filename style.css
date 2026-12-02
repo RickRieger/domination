@@ -54,3 +54,40 @@ input, textarea {
 .invisible {
     visibility: hidden;
 }
+
+/* ----- Added in 2026: fit small screens such as phones ----- */
+
+/* The 800px pictures and the 275px heading were wider than a phone,
+   so the page scrolled sideways. Keep them inside the screen. */
+img {
+    max-width: 100%;
+}
+
+h1 {
+    font-size: min(275px, 22vw);
+    overflow-wrap: anywhere;
+}
+
+/* main.js sets this heading to 150px; one word of it is wider than a phone */
+#heading {
+    overflow-wrap: anywhere;
+}
+
+body {
+    margin: 8px 16px;
+}
+
+/* On narrow screens, let the form fit its contents: the 300px textarea
+   doesn't fit in the 190px form box. */
+@media (max-width: 500px) {
+    form {
+        width: auto;
+        height: auto;
+    }
+
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin: 5px 0;
+    }
+}
